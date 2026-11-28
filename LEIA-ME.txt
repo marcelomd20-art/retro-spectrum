@@ -1,0 +1,13 @@
+RETRO SPECTRUM — como abrir em tela cheia no iPhone (sem barras do navegador)
+
+1) Coloque esta pasta num endereço https. O mais fácil é o GitHub Pages:
+   - Crie um repositório no github.com (ex.: retro-spectrum) e envie estes 5 arquivos.
+   - Settings > Pages > Branch: main / (root) > Save.
+   - Em ~1 minuto o app fica em https://SEU-USUARIO.github.io/retro-spectrum/
+2) No iPhone, abra esse endereço no Safari (ou no Brave).
+3) Toque em Compartilhar > "Adicionar à Tela de Início".
+4) Abra pelo ícone que aparece na tela: o app abre sem nenhuma barra do navegador.
+   Gire na horizontal e toque em "Tela cheia" para mostrar só o display.
+
+Bônus: como o endereço é https, a opção Microfone funciona — deixe o Spotify/YouTube
+tocando no alto-falante e o analisador reage à música.
