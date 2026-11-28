@@ -165,12 +165,17 @@ function step(d,fromEnd){if(S.src!=='file'||!tracks.length)return;if(!fromEnd&&d
 async function startMic(){
  try{ensureAC();stopAll();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
   micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  micSrc=ac.createMediaStreamSource(micStream);micSrc.connect(bus);setSrc('mic');msg('');showOSD('MIC IN')}
+  micSrc=ac.createMediaStreamSource(micStream);micSrc.connect(bus);setSrc('mic');showOSD('MIC IN');
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))msg('No iPhone o Spotify pausa ao ligar o microfone. Abra a Central de Controle (deslize do canto superior direito) e toque em ▶ para a música voltar.');else msg('')}
  catch(e){setSrc('demo');msg('O microfone não está liberado aqui. Abra o arquivo .html direto no Safari ou Chrome, ou use músicas do celular.')}}
 const NATIVE=typeof window.AndroidAudio!=='undefined';
 function startSystem(){stopAll();let ok=false;try{ok=window.AndroidAudio.start()}catch(e){}
  if(ok){setSrc('system');msg('');showOSD('SYSTEM AUDIO')}else{setSrc('demo');msg('Permita o acesso ao áudio quando o Android pedir e toque de novo em "Som do celular".')}}
 const pick=()=>{ensureAC();$('#file').click()};
+const wake=()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{});if(S.src==='mic'&&micStream&&micStream.getAudioTracks().every(t=>t.readyState==='ended'))startMic()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+try{if(navigator.audioSession)navigator.audioSession.addEventListener('statechange',wake)}catch(e){}
+document.addEventListener('touchend',wake,{passive:true});
 $('#file').addEventListener('change',e=>{const fs=[...e.target.files];if(fs.length){tracks=fs;msg('');loadTrack(0)}e.target.value=''});
 $('#bPlay').addEventListener('click',()=>{
  if(S.src==='file'){if(!audioEl||!audioEl.src)return pick();ensureAC();audioEl.paused?audioEl.play().catch(()=>{}):audioEl.pause()}
